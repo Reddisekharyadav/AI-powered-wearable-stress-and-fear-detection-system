@@ -1,37 +1,37 @@
-# FearLink
+﻿# FearLink
 
 FearLink is a wearable-focused research prototype that explores stress and fear detection from wrist-worn sensors. The repository bundles the training pipeline used to fine-tune a lightweight deep neural network on the WESAD dataset, multiple desktop dashboards for live visualisation, and an on-device TensorFlow Lite model suitable for edge deployment on a smartwatch companion app.
 
 ## Highlights
 
-- End-to-end workflow covering data preparation, model training, evaluation, and TensorFlow Lite conversion in [FearLink-main/train.py](FearLink-main/train.py).
-- Real-time PyQt5 demo experiences for showcasing the model, ranging from a minimal proof-of-concept in [FearLink-main/realtime_stress_detection.py](FearLink-main/realtime_stress_detection.py) to an immersive dashboard in [FearLink-main/fear_dashboard_final_3.py](FearLink-main/fear_dashboard_final_3.py).
-- Pre-trained TensorFlow Lite model at [FearLink-main/model.tflite](FearLink-main/model.tflite) and auxiliary diagnostics such as [FearLink-main/training_log.txt](FearLink-main/training_log.txt) and [FearLink-main/training_history.png](FearLink-main/training_history.png).
-- Pitch materials and PCB prototypes that contextualise the project rollout for investors and hardware partners (see [FearLink-main/Investor_Pitch.pdf](FearLink-main/Investor_Pitch.pdf) and [FearLink-main/FearLink_PCB_Layout.pdf](FearLink-main/FearLink_PCB_Layout.pdf)).
+- End-to-end workflow covering data preparation, model training, evaluation, and TensorFlow Lite conversion in [ai-powered-wearable-stress-and-fear-detection-system/train.py](ai-powered-wearable-stress-and-fear-detection-system/train.py).
+- Real-time PyQt5 demo experiences for showcasing the model, ranging from a minimal proof-of-concept in [ai-powered-wearable-stress-and-fear-detection-system/realtime_stress_detection.py](ai-powered-wearable-stress-and-fear-detection-system/realtime_stress_detection.py) to an immersive dashboard in [ai-powered-wearable-stress-and-fear-detection-system/fear_dashboard_final_3.py](ai-powered-wearable-stress-and-fear-detection-system/fear_dashboard_final_3.py).
+- Pre-trained TensorFlow Lite model at [ai-powered-wearable-stress-and-fear-detection-system/model.tflite](ai-powered-wearable-stress-and-fear-detection-system/model.tflite) and auxiliary diagnostics such as [ai-powered-wearable-stress-and-fear-detection-system/training_log.txt](ai-powered-wearable-stress-and-fear-detection-system/training_log.txt) and [ai-powered-wearable-stress-and-fear-detection-system/training_history.png](ai-powered-wearable-stress-and-fear-detection-system/training_history.png).
+- Pitch materials and PCB prototypes that contextualise the project rollout for investors and hardware partners (see [ai-powered-wearable-stress-and-fear-detection-system/Investor_Pitch.pdf](ai-powered-wearable-stress-and-fear-detection-system/Investor_Pitch.pdf) and [ai-powered-wearable-stress-and-fear-detection-system/FearLink_PCB_Layout.pdf](ai-powered-wearable-stress-and-fear-detection-system/FearLink_PCB_Layout.pdf)).
 
 ## Repository Layout
 
 ```
-FearLink-main/
-├── FearLink-main/            # Application, training scripts, dashboards, assets
-│   ├── fear_dashboard_final_3.py
-│   ├── realtime_stress_detection.py
-│   ├── train.py
-│   ├── model.tflite
-│   ├── training_log.txt
-│   ├── Investor_Pitch.pdf
-│   └── ... additional prototypes and utilities
-└── README.md
+ai-powered-wearable-stress-and-fear-detection-system/
+|-- ai-powered-wearable-stress-and-fear-detection-system/   # Application, training scripts, dashboards, assets
+|   |-- fear_dashboard_final_3.py
+|   |-- realtime_stress_detection.py
+|   |-- train.py
+|   |-- model.tflite
+|   |-- training_log.txt
+|   |-- Investor_Pitch.pdf
+|   \-- ... additional prototypes and utilities
+\-- README.md
 ```
 
-The working Python sources reside inside the nested `FearLink-main` directory. Navigate into that folder before running any script.
+The working Python sources reside inside the `ai-powered-wearable-stress-and-fear-detection-system` directory. Navigate into that folder before running any script.
 
 ## Getting Started
 
 ```bash
 # Clone the project
 git clone https://github.com/Reddisekharyadav/AI-powered-wearable-stress-and-fear-detection-system.git
-cd AI-powered-wearable-stress-and-fear-detection-system/FearLink-main
+cd AI-powered-wearable-stress-and-fear-detection-system/ai-powered-wearable-stress-and-fear-detection-system
 
 # Optional: create an isolated environment
 python -m venv .venv
@@ -60,12 +60,12 @@ pip install tensorflow numpy scipy scikit-learn matplotlib PyQt5 PyQt5-sip
 ## Training Pipeline
 
 1. Download the WESAD dataset (https://archive.ics.uci.edu/dataset/505/wesad) and extract it locally.
-2. Update the `data_dir` constant near the top of [FearLink-main/train.py](FearLink-main/train.py) so it points to your copy of the dataset.
-3. From inside `FearLink-main`, launch the training script:
+2. Update the `data_dir` constant near the top of [ai-powered-wearable-stress-and-fear-detection-system/train.py](ai-powered-wearable-stress-and-fear-detection-system/train.py) so it points to your copy of the dataset.
+3. From inside `ai-powered-wearable-stress-and-fear-detection-system`, launch the training script:
    ```bash
    python train.py
    ```
-4. Monitor progress through console output or by tailing [FearLink-main/training_log.txt](FearLink-main/training_log.txt). The script saves the learning curves to [FearLink-main/training_history.png](FearLink-main/training_history.png) and exports an updated TensorFlow Lite model to [FearLink-main/model.tflite](FearLink-main/model.tflite).
+4. Monitor progress through console output or by tailing [ai-powered-wearable-stress-and-fear-detection-system/training_log.txt](ai-powered-wearable-stress-and-fear-detection-system/training_log.txt). The script saves the learning curves to [ai-powered-wearable-stress-and-fear-detection-system/training_history.png](ai-powered-wearable-stress-and-fear-detection-system/training_history.png) and exports an updated TensorFlow Lite model to [ai-powered-wearable-stress-and-fear-detection-system/model.tflite](ai-powered-wearable-stress-and-fear-detection-system/model.tflite).
 
 The training routine performs windowing, class balancing, normalisation, model fitting, evaluation, and automatic conversion to TensorFlow Lite with basic optimisations suitable for edge inference.
 
@@ -87,7 +87,7 @@ Additional prototypes (`fear_dashboard.py`, `fear_dashboard_2.py`, `Investor_Pit
 
 ## Evaluating the TensorFlow Lite Model
 
-Use [FearLink-main/test_tflite.py](FearLink-main/test_tflite.py) as a quick smoke test that compares calm versus fear scenarios using synthetic samples:
+Use [ai-powered-wearable-stress-and-fear-detection-system/test_tflite.py](ai-powered-wearable-stress-and-fear-detection-system/test_tflite.py) as a quick smoke test that compares calm versus fear scenarios using synthetic samples:
 
 ```bash
 python test_tflite.py
@@ -97,8 +97,8 @@ The script prints fear scores for both cases, confirming that the lite model res
 
 ## Logs and Telemetry
 
-- [FearLink-main/training_log.txt](FearLink-main/training_log.txt) captures training diagnostics, including class balance, metric progression, and TFLite metadata.
-- [FearLink-main/sos_log.txt](FearLink-main/sos_log.txt) records SOS events triggered from the dashboard UI. Clear or rotate the log before running public demos.
+- [ai-powered-wearable-stress-and-fear-detection-system/training_log.txt](ai-powered-wearable-stress-and-fear-detection-system/training_log.txt) captures training diagnostics, including class balance, metric progression, and TFLite metadata.
+- [ai-powered-wearable-stress-and-fear-detection-system/sos_log.txt](ai-powered-wearable-stress-and-fear-detection-system/sos_log.txt) records SOS events triggered from the dashboard UI. Clear or rotate the log before running public demos.
 
 ## Roadmap Ideas
 
