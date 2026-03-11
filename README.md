@@ -30,8 +30,8 @@ The working Python sources reside inside the nested `FearLink-main` directory. N
 
 ```bash
 # Clone the project
-git clone https://github.com/kuruvamunirangadu/fearlink.git
-cd fearlink/FearLink-main
+git clone https://github.com/Reddisekharyadav/AI-powered-wearable-stress-and-fear-detection-system.git
+cd AI-powered-wearable-stress-and-fear-detection-system/FearLink-main
 
 # Optional: create an isolated environment
 python -m venv .venv
